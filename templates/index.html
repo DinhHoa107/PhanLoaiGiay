@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Phân Loại Giày</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <h2 class="text-center text-primary mb-4">HỆ THỐNG NHẬN DIỆN VÀ PHÂN LOẠI GIÀY</h2>
+
+        <div class="row">
+            <div class="col-md-5">
+                <div class="card shadow p-4 mb-4">
+                    <h4 class="mb-3">Tải ảnh lên</h4>
+                    <form method="POST" enctype="multipart/form-data">
+                        <input type="file" name="file" class="form-control mb-3" accept="image/*" required>
+                        <button type="submit" class="btn btn-primary w-100">Phân Tích </button>
+                    </form>
+
+                    {% if result %}
+                    <div class="mt-4 text-center">
+                        <h5 class="text-success">Kết quả: {{ result }}</h5>
+                        <img src="{{ image_url }}" alt="Ảnh đã tải lên" class="img-fluid rounded mt-2 border" style="max-height: 250px; object-fit: contain;">
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col-md-7">
+                <div class="card shadow p-4">
+                    <h4>Lịch sử nhận diện (Database)</h4>
+                    <div class="table-responsive mt-2">
+                        <table class="table table-striped table-hover table-bordered">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Thời gian</th>
+                                    <th>Tên ảnh</th>
+                                    <th>Kết quả</th>
+                                    <th>Độ tin cậy</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in history %}
+                                <tr>
+                                    <td>{{ row[1] }}</td>
+                                    <td>{{ row[2] }}</td>
+                                    <td class="text-primary fw-bold">{{ row[3] }}</td>
+                                    <td>{{ row[4] }}%</td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">Chưa có dữ liệu</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
